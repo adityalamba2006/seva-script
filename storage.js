@@ -1,0 +1,10 @@
+(() => {
+ const $=s=>document.querySelector(s), ratings=()=>SevaStore.get("ratings",{});
+ function render(){const list=SevaStore.get("bookings").filter(b=>b.status!=="cancelled"),host=$("#bookingList");if(!list.length){host.innerHTML=`<div class="glass-card empty-state"><div class="empty-icon">▤</div><h2 class="fs-4 mt-3">No bookings yet</h2><p>Once you book an appointment, it will appear here.</p><a class="btn btn-primary" href="doctors.html" target="_blank" rel="noopener noreferrer">Find a doctor</a></div>`;return}
+ host.innerHTML=`<div class="row g-3">${list.map(b=>`<div class="col-lg-6"><div class="glass-card p-4"><div class="d-flex justify-content-between"><span class="badge badge-soft">${b.specialty}</span><span class="small text-teal">● ${b.status}</span></div><h3 class="fs-5 mt-3">${b.doctor}</h3><p class="mb-1">Patient: <strong>${escapeHtml(b.patient)}</strong></p><p class="mb-3">${b.date} · ${b.slot}</p><div class="d-flex flex-wrap gap-2 align-items-center"><span class="small text-muted-custom">Rate doctor:</span><div class="rating" data-id="${b.doctorId}">${[1,2,3,4,5].map(n=>`<button class="btn btn-sm p-1 star" data-rate="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}</div><button class="btn btn-sm btn-outline-light ms-auto cancel" data-id="${b.id}">Cancel booking</button></div></div></div>`).join("")}</div>`;
+ host.querySelectorAll(".cancel").forEach(btn=>btn.onclick=()=>{if(!confirm("Cancel this appointment?"))return;const all=SevaStore.get("bookings");const b=all.find(x=>x.id===btn.dataset.id);if(b)b.status="cancelled";SevaStore.set("bookings",all);render();SevaNotify("Booking cancelled.")});
+ host.querySelectorAll("[data-rate]").forEach(btn=>btn.onclick=()=>{const id=btn.closest(".rating").dataset.id,n=Number(btn.dataset.rate),r=ratings();r[id]=r[id]||{sum:0,count:0};r[id].sum+=n;r[id].count++;r[id].average=r[id].sum/r[id].count;SevaStore.set("ratings",r);SevaNotify("Thanks for rating your doctor.");});
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ window.addEventListener("seva:updated",render);render();
+})();
