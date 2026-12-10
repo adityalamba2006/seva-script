@@ -5,7 +5,7 @@
 
 **Book doctors. Check beds online. Get help faster.**
 
-🔗 **Live Demo:** `https://<granth784>.github.io/<seva-script>/`
+🔗 **Live Demo:** https://granth784.github.io/seva-script/
 
 ---
 
@@ -64,6 +64,7 @@ Hospital Seva is a single, student-friendly web hub with **six essential service
 | **Contact form** | Send queries to the hospital online |
 | **Responsive dark UI** | Works on mobile, tablet and desktop |
 | **Form validation** | Inputs are checked before submit |
+| **Medicine tracker** |act as a health coach
 
 ---
 
